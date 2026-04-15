@@ -1,39 +1,19 @@
-import React from "react";
-import { Well } from "react-bootstrap";
-import { inject, observer } from "mobx-react";
+import React from 'react';
 
-export const MSTTweet = props => {
-  const { tweet } = props;
+export const MSTTweet = ({ tweet }) => {
+  const handleDelete = (event) => {
+    event.preventDefault();
+    tweet.delete();
+  };
+
   return (
-    <li>
-      <Well>
-        {tweet.body}
-        <a className="pull-right red" href="#" onClick={() => tweet.delete()}>
+    <li className="tweet-card">
+      <div className="d-flex justify-content-between align-items-start gap-3">
+        <span>{tweet.body}</span>
+        <button type="button" className="delete-link" onClick={handleDelete}>
           Delete
-        </a>
-      </Well>
+        </button>
+      </div>
     </li>
   );
 };
-
-// @inject("tweetStore")
-// @observer
-// export class MSTTweet extends React.Component {
-//   render() {
-//     const { tweet } = this.props;
-//     return (
-//       <li>
-//         <Well>
-//           {tweet.body}
-//           <a
-//             className="pull-right red"
-//             href="#"
-//             onClick={() => this.props.tweetStore.removeTweet(tweet)}
-//           >
-//             Delete
-//           </a>
-//         </Well>
-//       </li>
-//     );
-//   }
-// }

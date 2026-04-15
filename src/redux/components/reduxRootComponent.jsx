@@ -1,16 +1,14 @@
-import React, { Component } from "react";
+import React, { Component } from 'react';
 
-// redux components
-import ReduxTweeeter from "./reduxTweeeter";
-import { TweeeterApi } from "../../lib/api";
+import ReduxTweeeter from './reduxTweeeter';
+import { TweeeterApi } from '../../lib/api';
 
-//redux setup
-import { Provider } from "react-redux";
-import rootStore from "../reducers";
-import { createStore, applyMiddleware } from "redux";
-import createSagaMiddleware from "redux-saga";
+import { Provider } from 'react-redux';
+import rootStore from '../reducers';
+import { legacy_createStore as createStore, applyMiddleware } from 'redux';
+import createSagaMiddleware from 'redux-saga';
 
-import { getRootSaga } from "../sagas";
+import { getRootSaga } from '../sagas';
 
 const api = TweeeterApi();
 const sagaMiddleware = createSagaMiddleware();
