@@ -1,18 +1,15 @@
-import React, { Component } from "react";
-import { Grid, Row, Col, Well, Button, FormControl } from "react-bootstrap";
+import React, { Component } from 'react';
 
-import { inject, observer } from "mobx-react";
-import { MAX_TWEET_LENGTH } from "../models/tweetModel";
-import { Spinner } from "./spinner";
+import { inject, observer } from 'mobx-react';
+import { MAX_TWEET_LENGTH } from '../models/tweetModel';
+import { Spinner } from './spinner';
 
-@inject("tweetStore")
-@observer
-export default class MSTTweetInput extends Component {
+class MSTTweetInput extends Component {
   _handleButtonClicked = () => {
     this.props.tweetStore.publishNewTweet();
   };
 
-  _handleTextAreaChanged = value => {
+  _handleTextAreaChanged = (value) => {
     this.props.tweetStore.draftNewTweet(value);
   };
 
@@ -27,37 +24,37 @@ export default class MSTTweetInput extends Component {
     } = this.props.tweetStore;
 
     return (
-      <Row>
-        <Col md={9} className="col-centered">
-          <h3>Tweet Preview</h3>
-          <Well>{previewText}</Well>
+      <section className="content-column mb-4">
+        <h3>Tweet Preview</h3>
+        <div className="preview-card mb-3">{previewText}</div>
 
-          <p>
-            Character Count (Max {MAX_TWEET_LENGTH}): {charCount}
-          </p>
-          <textarea
-            onChange={e => this._handleTextAreaChanged(e.target.value)}
-            value={newTweet.body}
-            className={`form-control ${errorClass}`}
-            rows="3"
-            placeholder="Type here..."
-          />
-          <br />
-          <div className="pull-right">
-            {isLoading ? (
-              <Spinner />
-            ) : (
-              <Button
-                onClick={this._handleButtonClicked}
-                disabled={buttonDisabled}
-                bsStyle="danger"
-              >
-                Tweet
-              </Button>
-            )}
-          </div>
-        </Col>
-      </Row>
+        <p className={errorClass ? 'text-danger-soft fw-semibold' : ''}>
+          Character Count (Max {MAX_TWEET_LENGTH}): {charCount}
+        </p>
+        <textarea
+          onChange={(e) => this._handleTextAreaChanged(e.target.value)}
+          value={newTweet.body}
+          className={`form-control ${errorClass ? 'border-danger' : ''}`}
+          rows="3"
+          placeholder="Type here..."
+        />
+        <div className="action-row mt-3">
+          {isLoading ? (
+            <Spinner />
+          ) : (
+            <button
+              type="button"
+              onClick={this._handleButtonClicked}
+              disabled={buttonDisabled}
+              className="btn btn-danger"
+            >
+              Tweet
+            </button>
+          )}
+        </div>
+      </section>
     );
   }
 }
+
+export default inject('tweetStore')(observer(MSTTweetInput));

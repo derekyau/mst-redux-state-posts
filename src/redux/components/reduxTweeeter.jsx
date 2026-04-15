@@ -1,44 +1,36 @@
-import React, { Component } from "react";
-import { connect } from "react-redux";
-import { Grid, Row, Col, Well, Button, FormControl } from "react-bootstrap";
-import ReduxTweetInput from "./reduxTweetInput";
-import { ReduxTweet } from "./reduxTweet";
-import * as actions from "../actions/creators";
-import { Spinner } from "./spinner";
+import React, { Component } from 'react';
+import { connect } from 'react-redux';
+import ReduxTweetInput from './reduxTweetInput';
+import { ReduxTweet } from './reduxTweet';
+import * as actions from '../actions/creators';
+import { Spinner } from './spinner';
 
 class ReduxTweeeter extends Component {
   componentDidMount() {
     this.props.getTweets();
   }
 
-  _onDeleteClicked = tweetId => {
+  _onDeleteClicked = (tweetId) => {
     this.props.deleteTweet(tweetId);
   };
 
   _renderTweetList() {
-    const tweetList = this.props.tweets.map(tweet => (
+    const tweetList = this.props.tweets.map((tweet) => (
       <ReduxTweet
         key={tweet.id}
         tweet={tweet}
         onDeleteClicked={this._onDeleteClicked}
       />
     ));
-    return (
-      <Row>
-        <Col md={12}>
-          <ul>{tweetList}</ul>
-        </Col>
-      </Row>
-    );
+
+    return <ul className="tweet-list">{tweetList}</ul>;
   }
 
   _renderSpinner() {
     return (
-      <Row>
-        <Col md={1} className="col-centered">
-          <Spinner />
-        </Col>
-      </Row>
+      <div className="d-flex justify-content-center py-3">
+        <Spinner />
+      </div>
     );
   }
 
@@ -46,28 +38,25 @@ class ReduxTweeeter extends Component {
     const { isFetching } = this.props;
 
     return (
-      <Grid>
+      <section className="app-panel">
         <a href="/">
           <h1>Redux Tweeeter</h1>
         </a>
-        <br />
         <ReduxTweetInput />
         <hr />
-        {isFetching && this._renderSpinner()}
+        {isFetching ? this._renderSpinner() : null}
         {this._renderTweetList()}
-      </Grid>
+      </section>
     );
   }
 }
 
-const mapDispatchToProps = dispatch => {
-  return {
-    getTweets: () => dispatch(actions.tweetListRequest()),
-    deleteTweet: tweetId => dispatch(actions.tweetDeleteRequest(tweetId)),
-  };
-};
+const mapDispatchToProps = (dispatch) => ({
+  getTweets: () => dispatch(actions.tweetListRequest()),
+  deleteTweet: (tweetId) => dispatch(actions.tweetDeleteRequest(tweetId)),
+});
 
-const mapStateToProps = state => {
+const mapStateToProps = (state) => {
   const { tweets } = state.tweets;
   const { isFetching } = state.ui;
 

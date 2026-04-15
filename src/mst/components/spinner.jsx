@@ -1,6 +1,3 @@
-import React from "react";
-import { Row, Col } from "react-bootstrap";
+import React from 'react';
 
-export const Spinner = props => {
-  return <img src="/images/loader.gif" />;
-};
+export const Spinner = () => <img src="/images/loader.gif" alt="Loading" className="spinner-image" />;

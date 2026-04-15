@@ -1,31 +1,99 @@
+:root {
+  color: #212529;
+  background: linear-gradient(180deg, #f7f9fc 0%, #eef2f8 100%);
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  padding: 0;
-  font-family: sans-serif;
+  min-width: 320px;
+}
+
+button,
+textarea {
+  font: inherit;
 }
 
 ul {
-  list-style-type: none;
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
-.col-centered {
-  float: none;
-  margin: 0 auto;
-}
-
-.red {
-  color: red;
-}
-
-.picker {
-  margin-top: 200px;
-}
-
-.spacer {
-  margin-left: 10px;
-  margin-right: 10px;
+a {
+  color: inherit;
+  text-decoration: none;
 }
 
 a:hover {
   text-decoration: none;
+}
+
+.app-panel {
+  width: min(100%, 860px);
+  margin: 0 auto;
+  padding: 2rem;
+  border-radius: 1.5rem;
+  background: #ffffff;
+  box-shadow: 0 1rem 2.5rem rgba(15, 23, 42, 0.08);
+}
+
+.app-panel h1 {
+  margin-bottom: 1.5rem;
+}
+
+.content-column {
+  width: min(100%, 720px);
+  margin: 0 auto;
+}
+
+.preview-card,
+.tweet-card {
+  border: 1px solid #dbe3ef;
+  border-radius: 1rem;
+  background: #f8fafc;
+  padding: 1rem 1.25rem;
+}
+
+.preview-card {
+  min-height: 4.5rem;
+}
+
+.tweet-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.text-danger-soft {
+  color: #dc3545;
+}
+
+.action-row {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.delete-link {
+  border: 0;
+  background: none;
+  color: #dc3545;
+  font-weight: 600;
+  padding: 0;
+}
+
+.delete-link:hover {
+  text-decoration: underline;
+}
+
+.spinner-image {
+  width: 48px;
+  height: 48px;
 }

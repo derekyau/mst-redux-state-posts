@@ -1,33 +1,23 @@
-import React, { Component } from "react";
-import { Grid, Row, Col, Well, Button, FormControl } from "react-bootstrap";
-import MSTTweetInput from "./mstTweetInput";
-import { MSTTweet } from "./mstTweet";
-import { Spinner } from "./spinner";
-import { inject, observer } from "mobx-react";
+import React, { Component } from 'react';
+import MSTTweetInput from './mstTweetInput';
+import { MSTTweet } from './mstTweet';
+import { Spinner } from './spinner';
+import { inject, observer } from 'mobx-react';
 
-@inject("tweetStore")
-@observer
-export default class MSTTweeeter extends Component {
+class MSTTweeeter extends Component {
   _renderTweetList() {
-    const tweetList = this.props.tweetStore.tweets.map(tweet => (
+    const tweetList = this.props.tweetStore.tweets.map((tweet) => (
       <MSTTweet key={tweet.id} tweet={tweet} />
     ));
-    return (
-      <Row>
-        <Col md={12}>
-          <ul>{tweetList}</ul>
-        </Col>
-      </Row>
-    );
+
+    return <ul className="tweet-list">{tweetList}</ul>;
   }
 
   _renderSpinner() {
     return (
-      <Row>
-        <Col md={1} className="col-centered">
-          <Spinner />
-        </Col>
-      </Row>
+      <div className="d-flex justify-content-center py-3">
+        <Spinner />
+      </div>
     );
   }
 
@@ -35,16 +25,17 @@ export default class MSTTweeeter extends Component {
     const { isFetching } = this.props.tweetStore;
 
     return (
-      <Grid>
-        <a href="/" className="red">
+      <section className="app-panel">
+        <a href="/" className="text-danger-soft">
           <h1>MST Tweeeter</h1>
         </a>
-        <br />
         <MSTTweetInput />
         <hr />
-        {isFetching && this._renderSpinner()}
+        {isFetching ? this._renderSpinner() : null}
         {this._renderTweetList()}
-      </Grid>
+      </section>
     );
   }
 }
+
+export default inject('tweetStore')(observer(MSTTweeeter));

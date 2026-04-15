@@ -1,11 +1,13 @@
-import { takeLatest } from "redux-saga";
-import Types from "../types";
-import { getTweets, createTweet, deleteTweet } from "./tweeeterSaga";
+import { all, takeLatest } from 'redux-saga/effects';
+import Types from '../types';
+import { getTweets, createTweet, deleteTweet } from './tweeeterSaga';
 
-export const getRootSaga = api => {
+export const getRootSaga = (api) => {
   return function* root() {
-    yield takeLatest(Types.TWEET_LIST_REQUEST, getTweets, api);
-    yield takeLatest(Types.TWEET_CREATE_REQUEST, createTweet, api);
-    yield takeLatest(Types.TWEET_DELETE_REQUEST, deleteTweet, api);
+    yield all([
+      takeLatest(Types.TWEET_LIST_REQUEST, getTweets, api),
+      takeLatest(Types.TWEET_CREATE_REQUEST, createTweet, api),
+      takeLatest(Types.TWEET_DELETE_REQUEST, deleteTweet, api),
+    ]);
   };
 };

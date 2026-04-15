@@ -1,8 +1,8 @@
-import types from "../types";
+import types from '../types';
 
 const INITIAL_STATE = {
   tweets: [],
-  newTweet: "",
+  newTweet: '',
   isOverLimit: false,
   charCount: 0,
 };
@@ -17,7 +17,7 @@ const reducer = (state = INITIAL_STATE, action) => {
     case types.TWEET_CREATE_SUCCESS:
       return {
         ...state,
-        newTweet: "",
+        newTweet: '',
         charCount: 0,
         tweets: state.tweets.concat(action.tweet),
       };
@@ -25,10 +25,10 @@ const reducer = (state = INITIAL_STATE, action) => {
     case types.TWEET_DELETE_SUCCESS:
       return {
         ...state,
-        tweets: state.tweets.filter(tweet => tweet.id != action.tweetId),
+        tweets: state.tweets.filter((tweet) => tweet.id !== action.tweetId),
       };
 
-    case types.TWEET_DRAFT:
+    case types.TWEET_DRAFT: {
       const charCount = action.body.length;
       return {
         ...state,
@@ -36,6 +36,7 @@ const reducer = (state = INITIAL_STATE, action) => {
         isOverLimit: charCount > MAX_TWEET_LENGTH,
         charCount,
       };
+    }
 
     default:
       return state;

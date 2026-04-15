@@ -1,20 +1,19 @@
-import React from "react";
-import { Well } from "react-bootstrap";
+import React from 'react';
 
-export const ReduxTweet = props => {
-  const { body } = props.tweet;
+export const ReduxTweet = ({ tweet, onDeleteClicked }) => {
+  const handleDelete = (event) => {
+    event.preventDefault();
+    onDeleteClicked(tweet.id);
+  };
+
   return (
-    <li>
-      <Well>
-        {body}
-        <a
-          className="pull-right"
-          href="#"
-          onClick={() => props.onDeleteClicked(props.tweet.id)}
-        >
+    <li className="tweet-card">
+      <div className="d-flex justify-content-between align-items-start gap-3">
+        <span>{tweet.body}</span>
+        <button type="button" className="delete-link" onClick={handleDelete}>
           Delete
-        </a>
-      </Well>
+        </button>
+      </div>
     </li>
   );
 };
